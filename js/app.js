@@ -6,6 +6,7 @@
    natively below; renders and mockups are files under assets/. */
 const LOGO=window.ULTRA_LOGO, GLYPH=window.ULTRA_GLYPHS;
 const FIGMA_FILE="https://www.figma.com/design/kJl0PIyLjbS1OLZd6T8baq/-For-Work--Ultra.sh";
+const WEBSITE_URL="https://pixeluplabs.github.io/ultra-sh-website/";
 
 /* ---------- brand data ---------- */
 const COLOURS=[
@@ -151,7 +152,7 @@ const COPY={
   "6.2":["Use the product’s own words, every time. They carry the positioning: sandboxes for agents, runners for CI, billed by the second."],
   "7.2":["Profile headers in three treatments: the rack field on Black, the spec grid on Black, and the glyph field on Lime. Each comes in two sizes, 1500 × 500 for X and 1584 × 396 for LinkedIn.",
     "Keep the headline clear of the profile photo, which covers the lower left on X and the left of the banner on LinkedIn. Upload the PNG at the size given; don't crop or rescale it."],
-  "7.3":["The Ultra.sh homepage design: the hero glyph field, problem cards, the benchmark, the savings calculator, partners and the closing call to action. Scroll inside the frame."]
+  "7.3":["The Ultra.sh homepage: the hero with its install box and glyph field, the CPU ranking, the feature tour, the price comparison, billing and plans, and the closing call to action. Scroll inside the frame, or open the live site to see it in motion."]
 };
 
 /* ---------- helpers ---------- */
@@ -566,8 +567,8 @@ function renderChapter(ch){
     `<section class="gp" id="p-7.1" data-sub="7.1">${metaRow("7.1",ch.t,"33–37")}<div class="gal">${MOCKUPS.map(([id,name,w,h],i)=>`<figure><button class="tile" data-lb="${i}" aria-label="Open the ${esc(name)} mockup"><img src="assets/mockups/thumb/${id}.webp" alt="${esc(name)} mockup" width="${w}" height="${h}" loading="lazy" decoding="async">${mockFx(id)}</button><figcaption><span><b>${esc(name)}</b>${w} × ${h}</span><button class="btn icon" data-mock="${i}" aria-label="Download the ${esc(name)} PNG" title="Download PNG">${ICON.dl}</button></figcaption></figure>`).join("")}</div></section>`+
     `<section class="gp" id="p-7.2" data-sub="7.2">${metaRow("7.2",ch.t,"37")}<div class="gp-grid"><div class="gp-copy"><h2>Social banners</h2>${paras("7.2")}<div class="btnrow">${dlBtn("banners","Download all banners")}<a class="btn" href="${FIGMA_FILE}?node-id=2836-4533" target="_blank" rel="noopener">${ICON.ext}Open in Figma</a></div></div>
       <div class="bnr">${BANNERS.map(([id,name],n)=>`<div class="bnr-set"><p class="bnr-h"><span>${String(n+1).padStart(2,"0")}</span>${esc(name)}</p><div class="bnr-row">${BANNER_SIZES.map(([lab,w,h])=>`<figure><img src="assets/banners/${bannerFile(id,w,h)}" alt="${esc(name)} banner, ${lab}, ${w} by ${h}" width="${w}" height="${h}" loading="lazy" decoding="async"><figcaption><span><b>${lab}</b>${w} × ${h}</span><button class="btn icon" data-banner="${bannerFile(id,w,h)}" aria-label="Download the ${esc(name)} ${lab} PNG" title="Download PNG">${ICON.dl}</button></figcaption></figure>`).join("")}</div></div>`).join("")}</div></div></section>`+
-    `<section class="gp" id="p-7.3" data-sub="7.3">${metaRow("7.3",ch.t,"38")}<div class="gp-grid"><div class="gp-copy"><h2>Website</h2>${paras("7.3")}<a class="btn" href="${FIGMA_FILE}?node-id=2134-1677" target="_blank" rel="noopener">${ICON.ext}Open in Figma</a></div>
-      <div><div class="webframe" tabindex="0" aria-label="The Ultra.sh homepage design, scrollable"><img src="assets/web/home.webp" alt="The Ultra.sh homepage design, from the hero to the footer" width="1440" height="10591" loading="lazy" decoding="async"></div><div class="web-meta"><span>Homepage · 1440 × 10591</span><span>Desktop design</span></div></div></div></section>`;
+    `<section class="gp" id="p-7.3" data-sub="7.3">${metaRow("7.3",ch.t,"38")}<div class="gp-grid"><div class="gp-copy"><h2>Website</h2>${paras("7.3")}<a class="btn" href="${WEBSITE_URL}" target="_blank" rel="noopener">${ICON.ext}Open the live site</a></div>
+      <div><div class="webframe" tabindex="0" aria-label="The Ultra.sh homepage, scrollable"><img src="assets/web/home.webp" alt="The Ultra.sh homepage, from the hero to the footer" width="1920" height="8432" loading="lazy" decoding="async"></div><div class="web-meta"><span>Homepage · 1440 × 6324</span><span>Desktop</span></div></div></div></section>`;
   return renderResources(ch);
 }
 

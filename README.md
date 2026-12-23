@@ -19,7 +19,7 @@ cover from `2194:2116` (01 Hero), plus copy and tokens from the Ultra.sh website
 | `assets/art/` | Exploded line art (10 parts, on Black and on White) and the Figma rack pattern. |
 | `assets/glyphs/` | The 20 glyphs as Lime SVG files. |
 | `assets/mockups/` | 15 applications: full PNG, `preview/` and `thumb/` WebP. |
-| `assets/web/` | The homepage design render. |
+| `assets/web/` | The homepage render for 7.3: the live site (https://pixeluplabs.github.io/ultra-sh-website/) at 1440 px wide. |
 | `email/` | Images for the email templates and signature. |
 | `og.jpg` | Link preview image (the cover). |
 
